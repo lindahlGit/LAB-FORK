@@ -1,12 +1,22 @@
 <template>
   <article class="burger">
     <h3>{{ burger.name }}</h3>
-    <img v-bind:src="burger.img" v-bind:alt="burger.name">
+    <img v-bind:src="burger.img" v-bind:alt="burger.name" />
     <ul>
       <li>{{ burger.kCal }} kCal</li>
-      <li v-if="burger.gluten" class="allergies">Innehåller <span id="gluten">gluten</span></li>
-      <li v-if="burger.lactose" class="allergies">Innehåller <span id="lactose">laktos</span></li>
+      <li v-if="burger.gluten" class="allergies">
+        Innehåller <span id="gluten">gluten</span>
+      </li>
+      <li v-if="burger.lactose" class="allergies">
+        Innehåller <span id="lactose">laktos</span>
+      </li>
     </ul>
+
+    <div class="order">
+      <button type="button" v-on:click="removeBurger">-</button>
+      <span>{{ amountOrdered }}</span>
+      <button type="button" v-on:click="addBurger">+</button>
+    </div>
   </article>
 </template>
 
@@ -15,6 +25,23 @@ export default {
   name: "OneBurger",
   props: {
     burger: Object,
+  },
+  data: function () {
+    return {
+      amountOrdered: 0,
+    };
+  },
+  methods: {
+    addBurger: function () {
+      this.amountOrdered += 1;
+      this.$emit('orderedBurger', { name: this.burger.name, amount: this.amountOrdered });
+    },
+    removeBurger: function () {
+      if (this.amountOrdered > 0) {
+        this.amountOrdered -= 1;
+        this.$emit('orderedBurger', { name: this.burger.name, amount: this.amountOrdered });
+      }
+    },
   },
 };
 </script>
