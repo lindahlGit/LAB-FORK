@@ -108,7 +108,13 @@ export default {
       socket.emit("addOrder", {
         orderId: this.getOrderNumber(),
         details: { x: this.location.x, y: this.location.y},
-        orderItems: ["Beans", "Curry"]
+        orderItems: this.orderedBurgers,
+        customer: {
+          name: this.fullName,
+          email: this.email,
+          gender: this.gender,
+          payment: this.payment
+        },
       });
       console.log(this.fullName, this.email, this.location, this.gender);
       console.log(this.orderedBurgers);
