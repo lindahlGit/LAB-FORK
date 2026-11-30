@@ -1,0 +1,26 @@
+[
+
+    {
+        "name": "Eldburgaren",
+        "kCal": 750,
+        "lactose": true,
+        "gluten": true,
+        "img": "public/img/fireburger.jpeg"
+    },
+
+    {
+        "name": "Kalkonburgare",
+        "kCal": 600,
+        "lactose": true,
+        "gluten": false,
+        "img": "/img/turkeyburger.jpeg"
+    },
+
+    {
+        "name": "En Dubbel med Ost",
+        "kCal": 1800,
+        "lactose": true,
+        "gluten": true,
+        "img": "/img/doublecheese.jpeg"
+    }
+]

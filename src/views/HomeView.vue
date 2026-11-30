@@ -1,22 +1,84 @@
 <template>
-<div>
-    <div>
-    <h1>Burgers</h1>
-    <Burger v-for="burger in burgers"
+<body>
+    <section class="welcome">
+        <img src="/img/headerimage.webp" alt="headerimage">
+        <h1 class="headline">Välkommen till BurgerOnline</h1>
+        <h3>Välj hamburgare</h3>
+        <p> Detta är där du exikverar ditt hamburgarval</p>
+    </section>
+    <section class="burgers">
+        <Burger v-for="burger in burgers"
             v-bind:burger="burger" 
             v-bind:key="burger.name"/>
-    </div>
+    </section>
+    <section class="forms">
+        <h3>Kundinformation</h3>
+        <p>Detta är där man får relevant information</p>
+        <h4>Beställningsinformation:</h4>
+        <form>
+            <label for="fullname">Namn</label>
+            <input type="text" id="fullname" placeholder="För- och efternamn">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="E-mailadress">
+
+            <label for="street">Gatunamn</label>
+            <input type="street" id="street" placeholder="Gatunamn">
+
+            <label for="house">Hus</label>
+            <input type="house" id="house" placeholder="Husnummer">
+
+            <label for="payment">Betalningsmetoder</label>
+            <select id="payment" name="payment">
+                <option value="" disabled selected>Välj betalningsmetod</option>
+                <option value="credit">Kreditkort</option>
+                <option value="swish">Swish</option>
+                <option value="faktura">Faktura</option>
+                <option value="sms">SMS-lån</option>
+            </select>
+
+            <legend>Kön</legend>
+            <label><input type="radio" name="gender" value="man"> Man</label>
+            <label><input type="radio" name="gender" value="woman"> Kvinna</label>
+            <label><input type="radio" name="gender" value="nonbi"> Icke-binär</label>
+            <label><input type="radio" name="gender" value="other"> Annat</label>
+
+        </form>
+
+        <button type="submit">Skicka beställning!</button>
+    </section>
+
+    <footer>
+        <p>© 2026 Burgers</p>
+    </footer>
+
+</body>
     <div id="map" v-on:click="addOrder">
     click here
     </div>
-</div>
 </template>
 
 <script>
 import Burger from '../components/OneBurger.vue'
 import io from 'socket.io-client'
+import menu from '../assets/menu.json'
 
 const socket = io("localhost:3000");
+
+function MenuItem(name, url, kCal, lactose, gluten) {
+    this.name = name;
+    this.img = img;
+    this.kCal = kCal;
+    this.lactose = lactose;
+    this.gluten = gluten;
+}
+
+//const burgerArray = [
+//    new MenuItem("Eldburgaren", "/img/fireburger.jpeg", 750, true, true),
+//    new MenuItem("Kalkonburgare", "/img/turkeyburger.jpeg", 600, true, false),
+//    new MenuItem("En Dubbel med Ost", "/img/doublecheese.jpeg", 1800, true, true)
+//];
+
 
 export default {
   name: 'HomeView',
@@ -25,10 +87,7 @@ export default {
   },
   data: function () {
     return {
-      burgers: [ {name: "small burger", kCal: 250},
-                 {name: "standard burger", kCal: 450},
-                 {name: "large burger", kCal: 850}
-               ]
+      burgers: menu
     }
   },
   methods: {
@@ -55,4 +114,99 @@ export default {
     height: 300px;
     background-color: red;
   }
+
+  .welcome {
+    margin: 10px;
+    position: relative;
+}
+
+.headline {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: black;
+}
+
+.welcome img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+.burgers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border: 5px dashed orange;
+    border-radius: 5px;
+}
+
+.burger {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: black;
+    color: white;
+}
+
+.burger img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.forms {
+    border: 5px dashed black;
+    border-radius: 5px;
+    padding-left: 10px
+}
+
+form {
+    margin: 10px;
+}
+
+form label {
+    display: block;
+    padding: 2px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+form legend {
+    padding: 2px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+body {
+    font-family: arial;
+}
+
+.allergies {
+    color: #ff5500;
+}
+
+#lactose {
+    text-transform: uppercase;
+}
+
+#gluten {
+    text-transform: uppercase;
+    text-decoration: underline dashed;
+    text-decoration-color: antiquewhite;
+}
+
+button {
+    padding: 2px;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #ff5500;
+    cursor: pointer;
+}
 </style>
