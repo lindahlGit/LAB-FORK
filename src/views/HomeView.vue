@@ -96,16 +96,23 @@ export default {
     setLocation: function (event) {
       const offset = event.currentTarget.getBoundingClientRect();
       this.location = {
-        x: event.clientX - offset.left,
-        y: event.clientY - offset.top
+        x: event.clientX - 10 - offset.left,
+        y: event.clientY - 10 - offset.top
       };
+      
     },
     addToOrder: function (event) {
       this.orderedBurgers[event.name] = event.amount;
     },
     submitOrder: function () {
+      socket.emit("addOrder", {
+        orderId: this.getOrderNumber(),
+        details: { x: this.location.x, y: this.location.y},
+        orderItems: ["Beans", "Curry"]
+      });
       console.log(this.fullName, this.email, this.location, this.gender);
       console.log(this.orderedBurgers);
+      
     },
     getOrderNumber: function () {
       return Math.floor(Math.random() * 100000);
